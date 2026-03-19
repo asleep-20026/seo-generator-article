@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador SEO de Artículos</title>
+    <!-- Tailwind CSS para estilos rápidos y limpios -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans text-gray-800">
+
+    <div class="max-w-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-blue-600 px-6 py-4">
+                <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Generador de Artículos SEO
+                </h1>
+                <p class="text-blue-100 text-sm mt-1">Genuino contenido impulsado por IA</p>
+            </div>
+
+            <!-- Contenido del Formulario -->
+            <div class="p-6 sm:p-8">
+                
+                {% if error %}
+                <div class="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded-md">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-red-700 font-medium">
+                                Error al generar el artículo: {{ error }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <form action="/generate" method="post" class="space-y-6">
+                    
+                    <!-- Palabra Clave -->
+                    <div>
+                        <label for="palabra_clave" class="block text-sm font-semibold text-gray-700">Palabra Clave o Tema Principal</label>
+                        <div class="mt-1">
+                            <input type="text" name="palabra_clave" id="palabra_clave" 
+                                   placeholder="Ej: Vender mi auto" required 
+                                   class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </div>
+                    </div>
+                    
+                    <!-- Marca de Empresa -->
+                    <div>
+                        <label for="marca_empresa" class="block text-sm font-semibold text-gray-700">Marca de la Empresa</label>
+                        <div class="mt-1">
+                            <input type="text" name="marca_empresa" id="marca_empresa" 
+                                   placeholder="Ej: Mitsui" required 
+                                   class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </div>
+                        <p class="mt-2 text-xs text-gray-500">Se usará para incentivar su servicio al final.</p>
+                    </div>
+                    
+                    <!-- URL Web -->
+                    <div>
+                        <label for="url_web" class="block text-sm font-semibold text-gray-700">URL a Citar o de Referencia</label>
+                        <div class="mt-1">
+                            <input type="url" name="url_web" id="url_web" 
+                                   placeholder="Ej: https://mitsuiseminuevos.com/" required 
+                                   class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </div>
+                    </div>
+                    
+                    <!-- Botón Submit -->
+                    <div class="pt-4">
+                        <button type="submit" 
+                                class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+                                onclick="this.innerHTML='<svg class=\'animate-spin -ml-1 mr-3 h-5 w-5 text-white\' xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 24 24\'><circle class=\'opacity-25\' cx=\'12\' cy=\'12\' r=\'10\' stroke=\'currentColor\' stroke-width=\'4\'></circle><path class=\'opacity-75\' fill=\'currentColor\' d=\'M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z\'></path></svg>Generando (puede tardar unos segundos)...'; this.classList.add('cursor-not-allowed', 'opacity-90');">
+                            ✨ Generar Artículo
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+            
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+                <p class="text-xs text-center text-gray-500">
+                    Al generar el artículo, se crearán unas 1300 palabras estructuradas con H1, H2, H3, tablas y enlaces de autoridad.
+                </p>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

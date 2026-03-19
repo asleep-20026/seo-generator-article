@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado: {{ palabra_clave }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Estilos específicos para Markdown parseado (estilo GitHub) -->
+    <style>
+        .markdown-body {
+            font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #24292f;
+        }
+        .markdown-body h1 {
+            padding-bottom: 0.3em;
+            font-size: 2em;
+            border-bottom: 1px solid #d0d7de;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 16px;
+        }
+        .markdown-body h2 {
+            padding-bottom: 0.3em;
+            font-size: 1.5em;
+            border-bottom: 1px solid #d0d7de;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 16px;
+        }
+        .markdown-body h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 16px;
+        }
+        .markdown-body p {
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+        .markdown-body code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: rgba(175, 184, 193, 0.2);
+            border-radius: 6px;
+            font-family: ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace;
+        }
+        .markdown-body pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: #f6f8fa;
+            border-radius: 6px;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+        .markdown-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        .markdown-body ul, .markdown-body ol {
+            margin-top: 0;
+            margin-bottom: 16px;
+            padding-left: 2em;
+        }
+        .markdown-body ul { list-style-type: disc; }
+        .markdown-body ol { list-style-type: decimal; }
+        .markdown-body li { margin-top: 0.25em; }
+        .markdown-body strong { font-weight: 600; }
+        .markdown-body table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            margin-top: 0;
+            margin-bottom: 16px;
+            width: 100%;
+            overflow: auto;
+        }
+        .markdown-body table th, .markdown-body table td {
+            padding: 6px 13px;
+            border: 1px solid #d0d7de;
+        }
+        .markdown-body table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+        .markdown-body table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+        .markdown-body a {
+            color: #0969da;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .markdown-body a:hover {
+            color: #0969da;
+        }
+        .markdown-body blockquote {
+            padding: 0 1em;
+            color: #57606a;
+            border-left: .25em solid #d0d7de;
+            margin: 0 0 16px 0;
+        }
+        .markdown-body hr {
+            height: .25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: #d0d7de;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Navbar sutil -->
+    <nav class="bg-white shadow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-xl text-blue-600">Generador SEO</span>
+                </div>
+                <div class="flex items-center">
+                    <a href="/" class="text-gray-500 hover:text-blue-600 font-medium px-3 py-2 rounded-md text-sm transition transition-colors">
+                        &larr; Volver a Crear Otro
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        
+        <!-- Tarjeta de Resultado Renderizado -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mb-8">
+            <div class="bg-gray-50 border-b border-gray-200 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-lg font-medium text-gray-800">Vista Previa del Artículo</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    Generación Exitosa
+                </span>
+            </div>
+            <div class="p-8 markdown-body bg-white">
+                {{ html_content | safe }}
+            </div>
+        </div>
+
+        <!-- Tarjeta de Código Markdown en crudo -->
+        <div class="bg-gray-800 rounded-lg shadow-sm overflow-hidden">
+            <div class="px-6 py-3 border-b border-gray-700 flex justify-between items-center">
+                <h3 class="text-sm font-medium text-gray-300">Código Markdown Original</h3>
+                <button onclick="navigator.clipboard.writeText(document.getElementById('raw-md').value); alert('¡Copiado al portapapeles!');" 
+                        class="text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-1 rounded transition">
+                    Copiar
+                </button>
+            </div>
+            <textarea id="raw-md" class="w-full h-64 bg-gray-800 text-gray-300 font-mono text-sm p-6 border-0 focus:ring-0 outline-none resize-y" readonly>{{ raw_markdown }}</textarea>
+        </div>
+
+    </div>
+
+</body>
+</html>
